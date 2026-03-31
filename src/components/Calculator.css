@@ -1,0 +1,114 @@
+.calculator {
+  width: 100%;
+  max-width: 340px;
+  background: var(--bg);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calculator-display {
+  background: var(--code-bg);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: right;
+  font-family: var(--mono);
+  box-sizing: border-box;
+}
+
+.calculator-expression {
+  font-size: 1.1rem;
+  color: var(--text-h);
+  word-break: break-all;
+  min-height: 1.4em;
+}
+
+.calculator-result {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--text);
+  min-height: 1.3em;
+}
+
+.calculator-error {
+  color: #f97373;
+}
+
+.calculator-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calculator-button {
+  padding: 10px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.08s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.calculator-button:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.calculator-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.calculator-operator {
+  background: rgba(170, 59, 255, 0.08);
+}
+
+.calculator-operator:hover {
+  background: var(--accent-bg);
+}
+
+.calculator-clear {
+  grid-column: span 2;
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.calculator-clear:hover {
+  background: rgba(248, 113, 113, 0.18);
+}
+
+.calculator-equals {
+  grid-column: span 2;
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent-border);
+}
+
+.calculator-equals:hover {
+  background: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 480px) {
+  .calculator {
+    max-width: 100%;
+  }
+
+  .calculator-button {
+    padding: 12px 0;
+  }
+}
+
